@@ -339,12 +339,15 @@ function sheet(){
   const x=day().ex,i=x.indexOf(e);$('exUp').disabled=!i;$('exDown').disabled=i===x.length-1;
   bell(e.w);
 }
+// Gäste mit dem Link dürfen nicht in die Datenbank schreiben: bei ihnen speichert der Browser
+const LOCAL='Wird nur auf diesem Gerät gespeichert';let guest=false;
 async function pump(){
   if(busy||!dirty)return;
   if(!ref){store.set(KEY,S);dirty=false;return}
   busy=true;
   try{while(dirty){dirty=false;await ref.set(copy(S))}note=''}
-  catch{dirty=true;note='Nicht gespeichert. Neuer Versuch läuft …';setTimeout(pump,5000)}
+  catch(x){dirty=true;if(x?.code==='invalid_argument'){guest=true;ref=null;note=LOCAL;busy=false;pump();return draw()}
+    note='Nicht gespeichert. Neuer Versuch läuft …';setTimeout(pump,5000)}
   busy=false;draw();
 }
 function save(){dirty=true;draw();pump()}
@@ -464,16 +467,17 @@ async function boot(){
     const c=window.claude;
     const[db,user]=c?.use?await Promise.all([c.use('db'),c.use('user')]):[];
     const id=user&&await user.id();
-    if(!db||!id){stop();return local('Wird nur auf diesem Gerät gespeichert')}
+    if(!db||!id){stop();return local(LOCAL)}
     c.use('assets').then(a=>{assets=a;if($('wallSheet').open)wallSheet()},()=>{});
     const r=db.doc('data/users/'+id+'/plan');
     r.onSnapshot(s=>{
-      if(dirty||busy)return;
+      if(dirty||busy||guest)return;
       const v=s.exists?copy(s.data()):null;
+      if(!v&&!s.metadata?.fromCache&&store.get(KEY)?.days){stop();guest=true;return local(LOCAL)}
       if(v?.days)S=v;
       if(!s.metadata?.fromCache){stop();ref=r;ready=true;note=''}
       draw();if($('exSheet').open)sheet();
-    },()=>{stop();note=ready?'Verbindung unterbrochen':'Plan konnte nicht geladen werden. Bitte neu öffnen.';draw()});
+    },x=>{stop();if(guest)return;if(x?.code==='invalid_argument'){guest=true;return local(LOCAL)}note=ready?'Verbindung unterbrochen':'Plan konnte nicht geladen werden. Bitte neu öffnen.';draw()});
   }catch{stop();note='Plan konnte nicht geladen werden. Bitte neu öffnen.';draw()}
 }
 boot();
