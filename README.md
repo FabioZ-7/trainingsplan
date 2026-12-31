@@ -6,7 +6,7 @@ Einfache Trainings-App fürs iPhone, für eine verstellbare Hantel und Übungen 
 - Übungen, Gewicht, Sätze und Wiederholungen anpassbar
 - Animierte Vorführung für 15 Übungen
 - Timer in digitaler und analoger Ansicht
-- Neun Hintergründe, hell und dunkel
+- Neun Hintergründe, hell und dunkel, dazu eigene Fotos
 
 ## Starten
 
@@ -14,5 +14,5 @@ Einfache Trainings-App fürs iPhone, für eine verstellbare Hantel und Übungen 
 
 ## Speicherung
 
-Als Claude-Artifact speichert die App im Claude-Konto und erlaubt eigene Fotos als Hintergrund.
-Außerhalb von Claude speichert sie nur im jeweiligen Browser, und eigene Fotos sind ausgeblendet.
+Als Claude-Artifact speichert die App im Claude-Konto.
+Außerhalb von Claude speichert sie nur im jeweiligen Browser. Eigene Fotos bleiben auf dem Gerät.

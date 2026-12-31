@@ -201,10 +201,24 @@ let gid=0;
 const vars=k=>{const[,l,d]=WALLS[k];return['--bg','--w1','--w2','--w3','--w4'].map((v,i)=>[v,`light-dark(${l[i]},${d[i]})`])};
 const art=k=>{const n=++gid,g=(i,p,q)=>`<linearGradient id="g${i}${n}" x2="1" y2="1"><stop style="stop-color:var(${p})"/><stop offset="1" style="stop-color:var(${q})"/></linearGradient>`;
   return`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" style="${vars(k).map(v=>v.join(':')).join(';')}"><defs>${g('a','--w1','--w2')}${g('b','--w4','--w3')}</defs><path fill="var(--bg)" d="M0 0H400V800H0Z"/>${WALLS[k][3](`url(#ga${n})`,`url(#gb${n})`)}</svg>`};
-const src=id=>'/_blob/'+encodeURIComponent(id);
+const urls={},isLocal=id=>id.startsWith('local-'),src=id=>urls[id]||'/_blob/'+encodeURIComponent(id),usable=id=>!isLocal(id)||!!urls[id];
+// Ohne Claude-Konto liegen eigene Fotos im Browser dieses Geräts (IndexedDB)
+async function localPhotos(){
+  if(assets)return;
+  try{
+    const db=await new Promise((ok,no)=>{const r=indexedDB.open('trainingsplan',1);r.onupgradeneeded=()=>r.result.createObjectStore('fotos');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+    const run=(mode,f)=>new Promise((ok,no)=>{const t=db.transaction('fotos',mode),r=f(t.objectStore('fotos'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+    const show=(id,data)=>{urls[id]=URL.createObjectURL(new Blob([data],{type:'image/jpeg'}))};
+    for(const id of(S.photos||[]).filter(isLocal)){const d=await run('readonly',s=>s.get(id));if(d)show(id,d)}
+    if(assets)return;
+    assets={async upload(blob){const id='local-'+uid(),d=await blob.arrayBuffer();await run('readwrite',s=>s.put(d,id));show(id,d);try{navigator.storage?.persist?.()?.catch(()=>{})}catch{}return{id}},
+      async delete(id){await run('readwrite',s=>s.delete(id));URL.revokeObjectURL(urls[id]);delete urls[id]}};
+    draw();if($('wallSheet').open)wallSheet();
+  }catch{}
+}
 let assets=null,shown='',sure=false;
 function wall(){
-  const id=S.bg||'welle',photo=!!S.photos?.includes(id),k=WALLS[id]?id:'welle',key=photo?id:k;
+  const id=S.bg||'welle',photo=!!S.photos?.includes(id)&&usable(id),k=WALLS[id]?id:'welle',key=photo?id:k;
   if(key===shown)return;shown=key;
   const plain=()=>{$('wall').innerHTML=art(k);document.body.classList.remove('photo')};
   for(const[v,c]of vars(k))document.documentElement.style.setProperty(v,c);
@@ -213,7 +227,7 @@ function wall(){
   document.body.classList.add('photo');$('wall').replaceChildren(im);
 }
 function wallSheet(){
-  const id=S.bg||'welle',mine=S.photos||[];
+  const id=S.bg||'welle',mine=(S.photos||[]).filter(usable);
   $('walls').innerHTML=Object.keys(WALLS).map(k=>`<button data-bg="${k}" aria-pressed="${k===id}"><span>${art(k)}</span>${WALLS[k][0]}</button>`).join('')+mine.map((p,i)=>`<button data-bg="${esc(p)}" aria-pressed="${p===id}"><span><img alt="" src="${esc(src(p))}"></span>Foto ${i+1}</button>`).join('');
   $('photoAdd').hidden=!assets;$('photoDel').hidden=!assets||!mine.includes(id);
   sure=false;$('photoDel').textContent='Foto löschen';
@@ -351,7 +365,7 @@ async function pump(){
   if(!ref){store.set(KEY,S);dirty=false;return}
   busy=true;
   try{while(dirty){dirty=false;await ref.set(copy(S))}note=''}
-  catch(x){dirty=true;if(x?.code==='invalid_argument'){guest=true;ref=null;note=LOCAL;busy=false;pump();return draw()}
+  catch(x){dirty=true;if(x?.code==='invalid_argument'){guest=true;ref=null;note=LOCAL;busy=false;pump();localPhotos();return draw()}
     note='Nicht gespeichert. Neuer Versuch läuft …';setTimeout(pump,5000)}
   busy=false;draw();
 }
@@ -463,7 +477,7 @@ for(const i of['exName','dayName','dayFocus'])$(i).onkeydown=e=>{if(e.key==='Ent
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('pointerdown',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
-function local(msg){const v=store.get(KEY);if(v?.days)S=v;note=msg;ready=true;draw()}
+function local(msg){const v=store.get(KEY);if(v?.days)S=v;note=msg;ready=true;draw();localPhotos()}
 async function boot(){
   draw();
   const slow=setTimeout(()=>{note='Verbindung dauert länger als üblich …';draw()},10000);
@@ -473,7 +487,7 @@ async function boot(){
     const[db,user]=c?.use?await Promise.all([c.use('db'),c.use('user')]):[];
     const id=user&&await user.id();
     if(!db||!id){stop();return local(LOCAL)}
-    c.use('assets').then(a=>{assets=a;if($('wallSheet').open)wallSheet()},()=>{});
+    c.use('assets').then(a=>{if(a)assets=a;if($('wallSheet').open)wallSheet()},()=>{});
     const r=db.doc('data/users/'+id+'/plan');
     r.onSnapshot(s=>{
       if(dirty||busy||guest)return;
