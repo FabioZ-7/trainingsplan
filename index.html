@@ -159,6 +159,7 @@ button:disabled{opacity:.35}
 <div id="ana" class="face"></div>
 <div class="adj"><button class="wide plain" data-adj="-5" aria-label="5 Sekunden weniger">−5</button><button class="wide" id="tGo">Start</button><button class="wide plain" data-adj="5" aria-label="5 Sekunden mehr">+5</button></div>
 <button class="wide plain" id="tReset">Zurücksetzen</button>
+<div class="seg" role="group" aria-label="Schlusston" style="margin-top:12px"><button data-tone="loud">Ton immer an</button><button data-tone="mix">Ton mit Musik</button></div>
 </dialog>
 
 <dialog id="wallSheet" aria-labelledby="wallHead">
@@ -380,6 +381,7 @@ document.addEventListener('click',ev=>{
   if(!ready)return;
   if(D.time)return openTimer(D.time);
   if(D.face){S.face=D.face;save();timer();return}
+  if(D.tone){S.tone=D.tone;save();sound();chime();timer();return}
   if(D.adj){T.total=Math.max(5,Math.min(3600,T.total+ +D.adj));stopTimer();timer();return}
   if(D.bg){S.bg=D.bg;save();wallSheet();return}
   if(D.ex){exId=D.ex;demo();$('demoSheet').showModal();return}
@@ -424,7 +426,11 @@ ${Array.from({length:60},(_,i)=>{const b=i%5===0,[x,y]=pol(130,i),[u,v]=pol(b?11
 ${Array.from({length:12},(_,i)=>{const[x,y]=pol(101,i*5);return`<text x="${x}" y="${y}">${i*5||60}</text>`}).join('')}
 <text id="anaT" x="150" y="204" style="font-size:26px;font-weight:700"></text>
 <g id="hand"><path d="M150 176V46" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="150" r="9" fill="var(--hot)"/></g><circle cx="150" cy="150" r="3.5" fill="light-dark(#fff,#0a1a24)"/></svg>`;
-function beep(f,len,at=0){if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)}catch{}}
+// "playback" ist auch bei stummem iPhone zu hören, hält aber laufende Musik an; "ambient" mischt sich dazu
+function sound(){try{if(navigator.audioSession)navigator.audioSession.type=S.tone==='mix'?'ambient':'playback'}catch{}
+  try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}}
+function chime(){for(const r of[0,1.1])[784,988,1319].forEach((f,i)=>beep(f,i===2?.7:.3,r+i*.17,.55))}
+function beep(f,len,at=0,vol=.35){if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)}catch{}}
 // Bildschirm anlassen, solange die App sichtbar ist. iOS gibt die Sperre beim Wegwechseln frei
 // und erlaubt sie teils erst nach einem Tippen, deshalb wird sie immer wieder angefragt
 async function awake(){
@@ -450,6 +456,7 @@ function timer(){
   for(const b of document.querySelectorAll('[data-adj]'))b.disabled=m!=='idle'&&m!=='done';
   $('tReset').disabled=m==='idle';$('timeSheet').classList.toggle('run',m==='run');
   for(const b of document.querySelectorAll('[data-face]'))b.setAttribute('aria-pressed',b.dataset.face===(S.face||'digital'));
+  for(const b of document.querySelectorAll('[data-tone]'))b.setAttribute('aria-pressed',b.dataset.tone===(S.tone||'loud'));
   paint();
 }
 function tick(){
@@ -457,15 +464,16 @@ function tick(){
   if(T.mode==='lead'){T.lead=T.end-now;const n=Math.ceil(T.lead/1000);if(n>0&&n!==said){said=n;beep(520,.12)}
     if(T.lead<=0){T.mode='run';T.end+=T.left;beep(880,.3);timer()}}
   if(T.mode==='run'){T.left=Math.max(0,T.end-now);
-    if(!T.left){T.mode='done';beep(880,.2);beep(880,.2,.28);beep(1175,.6,.56);
+    if(!T.left){T.mode='done';chime();
       const e=timeEx();if(e){const m={...sets()};m[e.id]=Math.min(e.s,(m[e.id]||0)+1);S.done={date:today(),sets:m};save()}
       return timer()}}
   paint();if(T.mode==='run'||T.mode==='lead')raf=requestAnimationFrame(tick);
 }
+// Damit der Ton pünktlich kommt, auch wenn der Browser die Animation gerade anhält
+setInterval(()=>{if(T.mode==='run'||T.mode==='lead')tick()},200);
 function stopTimer(){cancelAnimationFrame(raf);T.mode='idle';T.left=T.total*1000}
 function go(){
-  try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
-  const now=Date.now();
+  sound();const now=Date.now();
   if(T.mode==='run'){T.left=Math.max(1,T.end-now);T.mode='pause';return timer()}
   if(T.mode==='lead'){stopTimer();return timer()}
   if(T.mode==='done')T.left=T.total*1000;
