@@ -7,6 +7,7 @@ Einfache Trainings-App fürs iPhone, für eine verstellbare Hantel und Übungen 
 - Animierte Vorführung für 15 Übungen
 - Timer in digitaler und analoger Ansicht
 - Neun Hintergründe, hell und dunkel, dazu eigene Fotos
+- Der Bildschirm bleibt an, solange die App offen ist
 
 ## Starten
 

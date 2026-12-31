@@ -413,7 +413,7 @@ document.addEventListener('click',ev=>{
 });
 // Timer: gerechnet wird mit der Endzeit, damit er auch nach einer Unterbrechung stimmt
 const T={id:null,total:60,left:60,end:0,mode:'idle',lead:0};
-let raf=0,audio=null,lock=null,said='';
+let raf=0,audio=null,lock=null,asking=false,said='';
 const timeEx=()=>day()?.ex.find(e=>e.id===T.id);
 const clock=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const pol=(r,s)=>{const w=s*Math.PI/30;return[(150+r*Math.sin(w)).toFixed(2),(150-r*Math.cos(w)).toFixed(2)]};
@@ -425,7 +425,14 @@ ${Array.from({length:12},(_,i)=>{const[x,y]=pol(101,i*5);return`<text x="${x}" y
 <text id="anaT" x="150" y="204" style="font-size:26px;font-weight:700"></text>
 <g id="hand"><path d="M150 176V46" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="150" r="9" fill="var(--hot)"/></g><circle cx="150" cy="150" r="3.5" fill="light-dark(#fff,#0a1a24)"/></svg>`;
 function beep(f,len,at=0){if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)}catch{}}
-async function awake(on){try{if(on){lock=await navigator.wakeLock.request('screen');if(T.mode!=='run'&&T.mode!=='lead')awake(false)}else{const l=lock;lock=null;await l?.release()}}catch{}}
+// Bildschirm anlassen, solange die App sichtbar ist. iOS gibt die Sperre beim Wegwechseln frei
+// und erlaubt sie teils erst nach einem Tippen, deshalb wird sie immer wieder angefragt
+async function awake(){
+  if(lock||asking||document.hidden||!navigator.wakeLock)return;asking=true;
+  try{const l=await navigator.wakeLock.request('screen');lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null;setTimeout(awake,500)})}catch{}
+  asking=false;
+}
+document.addEventListener('visibilitychange',awake);document.addEventListener('click',awake);addEventListener('pageshow',awake);awake();
 function paint(){
   const ana=S.face==='analog',lead=T.mode==='lead',n=Math.ceil((lead?T.lead:T.left)/1000-.001),txt=clock(Math.max(0,n)),s=T.left/1000,arc=s>0&&s%60===0?60:s%60;
   $('digi').hidden=ana;$('ana').hidden=!ana;
@@ -450,20 +457,20 @@ function tick(){
   if(T.mode==='lead'){T.lead=T.end-now;const n=Math.ceil(T.lead/1000);if(n>0&&n!==said){said=n;beep(520,.12)}
     if(T.lead<=0){T.mode='run';T.end+=T.left;beep(880,.3);timer()}}
   if(T.mode==='run'){T.left=Math.max(0,T.end-now);
-    if(!T.left){T.mode='done';awake(false);beep(880,.2);beep(880,.2,.28);beep(1175,.6,.56);
+    if(!T.left){T.mode='done';beep(880,.2);beep(880,.2,.28);beep(1175,.6,.56);
       const e=timeEx();if(e){const m={...sets()};m[e.id]=Math.min(e.s,(m[e.id]||0)+1);S.done={date:today(),sets:m};save()}
       return timer()}}
   paint();if(T.mode==='run'||T.mode==='lead')raf=requestAnimationFrame(tick);
 }
-function stopTimer(){cancelAnimationFrame(raf);T.mode='idle';T.left=T.total*1000;awake(false)}
+function stopTimer(){cancelAnimationFrame(raf);T.mode='idle';T.left=T.total*1000}
 function go(){
   try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
   const now=Date.now();
-  if(T.mode==='run'){T.left=Math.max(1,T.end-now);T.mode='pause';awake(false);return timer()}
+  if(T.mode==='run'){T.left=Math.max(1,T.end-now);T.mode='pause';return timer()}
   if(T.mode==='lead'){stopTimer();return timer()}
   if(T.mode==='done')T.left=T.total*1000;
   if(T.id&&T.mode!=='pause'){T.mode='lead';T.lead=3000;T.end=now+3000;said=''}else{T.mode='run';T.end=now+T.left}
-  awake(true);timer();tick();
+  timer();tick();
 }
 function openTimer(id){T.id=id;T.total=timeEx()?.a||60;stopTimer();timer();$('timeSheet').showModal()}
 $('timeSheet').addEventListener('close',stopTimer);
