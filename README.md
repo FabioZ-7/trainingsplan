@@ -9,10 +9,12 @@ Einfache Trainings-App fürs iPhone, für eine verstellbare Hantel und Übungen 
 - Neun Hintergründe, hell und dunkel, dazu eigene Fotos
 - Deutsch und Englisch, umstellbar in den Einstellungen
 - Der Bildschirm bleibt an, solange die App offen ist
+- Öffnet auch ohne Internet, sobald sie einmal mit Internet geöffnet wurde
 
 ## Starten
 
 `index.html` im Browser öffnen. Die ganze App steckt in dieser einen Datei.
+Der Offline-Modus braucht zusätzlich `sw.js` und eine Internetadresse mit https, zum Beispiel GitHub Pages.
 
 ## Speicherung
 

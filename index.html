@@ -35,7 +35,7 @@ button{cursor:pointer;touch-action:manipulation}
 #walls span{display:block;height:128px;border-radius:22px;overflow:hidden;background:var(--bg);border:1px solid var(--edge);margin-bottom:4px}
 #walls svg,#walls img{display:block;width:100%;height:100%;object-fit:cover}
 #walls [aria-pressed=true] span{outline:3px solid var(--hot);outline-offset:2px}#walls [aria-pressed=true]{font-weight:700}
-#photoMsg{margin:10px 6px 0;font-size:15px;color:var(--soft)}#photoMsg:empty{display:none}
+#offMsg{margin:0 6px;font-size:15px}#photoMsg{margin:10px 6px 0;font-size:15px;color:var(--soft)}#photoMsg:empty{display:none}
 #photoDel{margin-top:8px}#setSheet h3{margin:16px 6px 8px;font-size:17px;font-weight:600}[hidden]{display:none!important}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
 border:1px solid var(--edge);box-shadow:inset 0 1px 1px var(--edge),inset 0 -10px 20px -14px var(--edge),0 10px 30px -10px var(--shade)}
@@ -181,6 +181,8 @@ button:disabled{opacity:.35}
 <input type="file" id="photoFile" accept="image/*" hidden>
 <button class="wide plain del" id="photoDel" hidden>Foto löschen</button>
 <p id="photoMsg" role="status"></p>
+<h3 id="offHead" hidden>Ohne Internet</h3>
+<p id="offMsg" role="status" hidden></p>
 </dialog>
 
 <script>
@@ -286,6 +288,9 @@ const EN={
 'Ton mit Musik':'Sound with music',
 'Sprache':'Language',
 'Hintergrund':'Background',
+'Ohne Internet':'Offline',
+'Bereit. Die App öffnet auch ohne Internet.':'Ready. The app also opens without internet.',
+'Noch nicht bereit. Öffne die App einmal mit Internet.':'Not ready yet. Open the app once with internet.',
 'Eigenes Foto hinzufügen':'Add your own photo',
 'Foto löschen':'Delete photo',
 'Wirklich löschen?':'Really delete?',
@@ -458,6 +463,16 @@ async function localPhotos(){
     draw();if($('setSheet').open)wallSheet();
   }catch{}
 }
+// Offline-Modus (sw.js). In der Claude-Version gibt es ihn nicht, dort liefert Claude die Seite aus
+const canOff=!window.claude&&!/claude/.test(location.hostname)&&/^http/.test(location.protocol)&&'serviceWorker'in navigator&&'caches'in window;
+let offline=false;
+async function keepOffline(){
+  if(!canOff)return;
+  try{
+    await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+    offline=!!await caches.match(new URL('./',location.href).href);if($('setSheet').open)wallSheet();
+  }catch{}
+}
 let assets=null,shown='',sure=false;
 function wall(){
   const id=S.bg||'welle',photo=!!S.photos?.includes(id)&&usable(id),k=WALLS[id]?id:'welle',key=photo?id:k;
@@ -469,6 +484,7 @@ function wall(){
   document.body.classList.add('photo');$('wall').replaceChildren(im);
 }
 function wallSheet(){
+  $('offHead').hidden=$('offMsg').hidden=!canOff;$('offMsg').textContent=L(offline?'Bereit. Die App öffnet auch ohne Internet.':'Noch nicht bereit. Öffne die App einmal mit Internet.');
   for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
   const id=S.bg||'welle',mine=(S.photos||[]).filter(usable);
   $('walls').innerHTML=Object.keys(WALLS).map(k=>`<button data-bg="${k}" aria-pressed="${k===id}"><span>${art(k)}</span>${L(WALLS[k][0])}</button>`).join('')+mine.map((p,i)=>`<button data-bg="${esc(p)}" aria-pressed="${p===id}"><span><img alt="" src="${esc(src(p))}"></span>${L('Foto {0}',i+1)}</button>`).join('');
@@ -789,7 +805,7 @@ async function boot(){
     },x=>{stop();if(guest)return;if(x?.code==='invalid_argument'){guest=true;return local(LOCAL)}note=ready?'Verbindung unterbrochen':'Plan konnte nicht geladen werden. Bitte neu öffnen.';draw()});
   }catch{stop();note='Plan konnte nicht geladen werden. Bitte neu öffnen.';draw()}
 }
-boot();
+boot();keepOffline();
 }
 </script>
 </body>
