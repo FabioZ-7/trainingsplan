@@ -2,7 +2,7 @@
 
 Einfache Trainings-App fürs iPhone, für eine verstellbare Hantel und Übungen mit dem eigenen Körpergewicht.
 
-- Drei Trainingstage, Sätze zum Abhaken
+- Wochenplan von Montag bis Sonntag, öffnet immer den heutigen Tag, Sätze zum Abhaken
 - Übungen, Gewicht, Sätze und Wiederholungen anpassbar
 - Animierte Vorführung für 15 Übungen
 - Timer in digitaler und analoger Ansicht, mit Schlusston
