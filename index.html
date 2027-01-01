@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mein Trainingsplan</title>
-<meta name="claude:search" content="Trainingsplan-App fürs iPhone für Training mit einer verstellbaren Hantel und dem eigenen Körpergewicht. Eine animierte Figur macht jede Übung vor. Der Wochenplan von Montag bis Sonntag öffnet sich immer beim heutigen Tag. Man hakt Sätze ab, stoppt Plank mit einem digitalen oder analogen Timer und passt Übungen, Gewicht, Sätze und Wiederholungen an. Durchscheinende Glaskarten im Liquid-Glass-Stil über einem wählbaren Hintergrund, auch mit eigenem Foto. Auch: Workout-Tracker, Fitness-App, Gym-Log.">
+<meta name="claude:search" content="Trainingsplan-App fürs iPhone für Training mit einer verstellbaren Hantel und dem eigenen Körpergewicht. Eine animierte Figur macht jede Übung vor. Der Wochenplan von Montag bis Sonntag öffnet sich immer beim heutigen Tag. Man hakt Sätze ab, stoppt Plank mit einem digitalen oder analogen Timer und passt Übungen, Gewicht, Sätze und Wiederholungen an. Durchscheinende Glaskarten im Liquid-Glass-Stil über einem wählbaren Hintergrund, auch mit eigenem Foto. Auf Deutsch und Englisch, umstellbar in den Einstellungen. Auch: Workout-Tracker, Fitness-App, Gym-Log.">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Training">
@@ -34,7 +34,7 @@ button{cursor:pointer;touch-action:manipulation}
 #walls svg,#walls img{display:block;width:100%;height:100%;object-fit:cover}
 #walls [aria-pressed=true] span{outline:3px solid var(--hot);outline-offset:2px}#walls [aria-pressed=true]{font-weight:700}
 #photoMsg{margin:10px 6px 0;font-size:15px;color:var(--soft)}#photoMsg:empty{display:none}
-#photoDel{margin-top:8px}[hidden]{display:none!important}
+#photoDel{margin-top:8px}#setSheet h3{margin:16px 6px 8px;font-size:17px;font-weight:600}[hidden]{display:none!important}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
 border:1px solid var(--edge);box-shadow:inset 0 1px 1px var(--edge),inset 0 -10px 20px -14px var(--edge),0 10px 30px -10px var(--shade)}
 main{max-width:560px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(120px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -91,7 +91,7 @@ button:disabled{opacity:.35}
 #demoText{padding:0 6px}#demoText p{margin:0 0 8px;color:var(--soft)}#demoText ol{margin:0 0 14px;padding-left:22px}#demoText li{margin-bottom:5px}
 #demoPick{display:block;width:100%;height:50px;margin:0 0 12px;border:0;border-radius:18px;background:var(--fill);color:var(--ink);font:inherit;padding:0 14px}
 .play{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--hot);color:var(--on)}.play svg{width:20px;height:20px;fill:currentColor}
-#timeSheet{text-align:center}#timeSheet .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+#timeSheet{text-align:center}#timeSheet .seg,#setSheet .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
 #timeInfo{margin:0 0 12px;color:var(--soft);min-height:23px}
 .face{width:min(100%,300px,46vh);aspect-ratio:1;margin:0 auto 14px}
 #digi{position:relative;overflow:hidden;border-radius:64px;background:var(--low);border:1px solid var(--edge);box-shadow:inset 0 2px 3px var(--edge),inset 0 -14px 30px -16px var(--edge),0 14px 34px -14px var(--shade);display:grid;place-items:center;isolation:isolate}
@@ -112,7 +112,7 @@ button:disabled{opacity:.35}
 <body>
 <div id="wall" aria-hidden="true"></div>
 <main>
-<header><div><h1 id="title">Trainingsplan</h1><p id="sub"></p></div><button class="round glass" id="openTimer" aria-label="Timer öffnen"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M9.5 2.5h5M18.5 6.5l1 1"/></svg></button><button class="round glass" id="openWalls" aria-label="Hintergrund ändern"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 3 3 4-5 5 5"/></svg></button><button class="round glass" id="editDay" aria-label="Tag bearbeiten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></header>
+<header><div><h1 id="title">Trainingsplan</h1><p id="sub"></p></div><button class="round glass" id="openTimer" aria-label="Timer öffnen"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M9.5 2.5h5M18.5 6.5l1 1"/></svg></button><button class="round glass" id="openSet" aria-label="Einstellungen"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.1l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14.2H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.1-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 2.8-1.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="round glass" id="editDay" aria-label="Tag bearbeiten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></header>
 <div id="bar"><i></i></div><p id="stat" role="status">Plan wird geladen …</p>
 <div id="list"></div>
 <button class="wide glass" id="addEx">Übung hinzufügen</button>
@@ -163,8 +163,11 @@ button:disabled{opacity:.35}
 <div class="seg" role="group" aria-label="Schlusston" style="margin-top:12px"><button data-tone="loud">Ton immer an</button><button data-tone="mix">Ton mit Musik</button></div>
 </dialog>
 
-<dialog id="wallSheet" aria-labelledby="wallHead">
-<div class="head"><h2 id="wallHead">Hintergrund</h2><button class="done" data-close>Fertig</button></div>
+<dialog id="setSheet" aria-labelledby="setHead">
+<div class="head"><h2 id="setHead">Einstellungen</h2><button class="done" data-close>Fertig</button></div>
+<h3 id="langHead">Sprache</h3>
+<div class="seg" role="group" aria-labelledby="langHead"><button data-lang="de">Deutsch</button><button data-lang="en">English</button></div>
+<h3>Hintergrund</h3>
 <div id="walls"></div>
 <button class="wide plain" id="photoAdd" hidden>Eigenes Foto hinzufügen</button>
 <input type="file" id="photoFile" accept="image/*" hidden>
@@ -199,9 +202,223 @@ function upgrade(v){
 }
 const $=i=>document.getElementById(i),copy=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const num=n=>String(n).replace('.',','),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const num=n=>lang==='en'?String(n):String(n).replace('.',','),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const KEY='trainingsplan',store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+// Sprache: der deutsche Text ist der Schlüssel. Namen aus dem Standardplan werden nur in der Anzeige übersetzt,
+// eigene Namen bleiben, wie sie sind
+const NAMES={
+'Liegestütze':'Push-ups',
+'Bodendrücken':'Floor press',
+'Schulterdrücken':'Shoulder press',
+'Seitheben':'Lateral raises',
+'Trizepsdrücken über Kopf':'Overhead triceps extension',
+'Plank':'Plank',
+'Kniebeugen, Hantel vor der Brust':'Goblet squats',
+'Kniebeugen':'Squats',
+'Rumänisches Kreuzheben':'Romanian deadlift',
+'Ausfallschritte':'Lunges',
+'Wadenheben':'Calf raises',
+'Rumpfbeugen':'Sit-ups',
+'Rudern einarmig':'One-arm row',
+'Überzüge am Boden':'Floor pullover',
+'Bizepscurls':'Biceps curls',
+'Hammercurls':'Hammer curls',
+'Montag':'Monday',
+'Dienstag':'Tuesday',
+'Mittwoch':'Wednesday',
+'Donnerstag':'Thursday',
+'Freitag':'Friday',
+'Samstag':'Saturday',
+'Sonntag':'Sunday',
+'Brust, Schultern, Trizeps':'Chest, shoulders, triceps',
+'Beine, Bauch':'Legs, abs',
+'Rücken, Bizeps':'Back, biceps',
+'Leichter Tag: Bauch':'Light day: abs'};
+const EN={
+'Mein Trainingsplan':'My Workout Plan',
+'Trainingsplan':'Workout plan',
+'Timer öffnen':'Open timer',
+'Einstellungen':'Settings',
+'Tag bearbeiten':'Edit day',
+'Plan wird geladen …':'Loading plan …',
+'Übung hinzufügen':'Add exercise',
+'Pause: 60–90 Sek. zwischen den Sätzen. Alle Sätze sauber geschafft? Dann nimm beim nächsten Mal die nächste Gewichtsstufe.':'Rest 60–90 sec between sets. Finished every set with good form? Move up one weight next time.',
+'Rückgängig':'Undo',
+'Übung':'Exercise',
+'Fertig':'Done',
+'Leichter':'Lighter',
+'Schwerer':'Heavier',
+'Sätze':'Sets',
+'Weniger Sätze':'Fewer sets',
+'Mehr Sätze':'More sets',
+'Wiederholungen':'Reps',
+'Weniger':'Less',
+'Mehr':'More',
+'Bis (optional)':'Up to (optional)',
+'Obergrenze senken':'Lower the upper limit',
+'Obergrenze erhöhen':'Raise the upper limit',
+'Nach oben':'Move up',
+'Nach unten':'Move down',
+'Übung löschen':'Delete exercise',
+'Schwerpunkt':'Focus',
+'Haken löschen':'Clear checks',
+'Tag löschen':'Delete day',
+'Ursprünglichen Plan laden':'Load original plan',
+'Animierte Vorführung der Übung':'Animated demo of the exercise',
+'Vorführung anhalten oder abspielen':'Pause or play demo',
+'Passende Vorführung wählen':'Choose a matching demo',
+'Übung anpassen':'Edit exercise',
+'5 Sekunden weniger':'5 seconds less',
+'5 Sekunden mehr':'5 seconds more',
+'Zurücksetzen':'Reset',
+'Schlusston':'End sound',
+'Ton immer an':'Sound always on',
+'Ton mit Musik':'Sound with music',
+'Sprache':'Language',
+'Hintergrund':'Background',
+'Eigenes Foto hinzufügen':'Add your own photo',
+'Foto löschen':'Delete photo',
+'Wirklich löschen?':'Really delete?',
+'Foto {0}':'Photo {0}',
+'Foto wird hochgeladen …':'Uploading photo …',
+'Dieses Bild kann nicht gelesen werden. Bitte nimm ein anderes.':'This image can’t be read. Please choose another one.',
+'Hochladen hat nicht geklappt. Bitte versuche es noch einmal.':'The upload didn’t work. Please try again.',
+'Ohne Namen':'Untitled',
+'Kein Tag':'No day',
+'Füge unten mit + einen Wochentag hinzu.':'Add a weekday with + below.',
+'Noch keine Übungen':'No exercises yet',
+'Alle Sätze geschafft':'All sets done',
+'{0} von {1} Sätzen heute':'{0} of {1} sets today',
+'Neue Übung':'New exercise',
+'{0} ansehen':'View {0}',
+'Timer für {0} öffnen':'Open timer for {0}',
+'Satz {0}':'Set {0}',
+'Tag':'Day',
+'Wochentag hinzufügen':'Add weekday',
+'Ohne Gewicht':'No weight',
+'Sekunden':'Seconds',
+'Wdh.':'reps',
+'je Arm':'per arm',
+'je Bein':'per leg',
+'Sek.':'sec',
+'Wird nur auf diesem Gerät gespeichert':'Saved on this device only',
+'Nicht gespeichert. Neuer Versuch läuft …':'Not saved. Trying again …',
+'Übung gelöscht':'Exercise deleted',
+'Tag gelöscht':'Day deleted',
+'Ursprünglicher Plan geladen':'Original plan loaded',
+'Verbindung dauert länger als üblich …':'Connecting is taking longer than usual …',
+'Verbindung unterbrochen':'Connection lost',
+'Plan konnte nicht geladen werden. Bitte neu öffnen.':'The plan couldn’t be loaded. Please reopen the app.',
+'Trainiert: {0}':'Works: {0}',
+'Für diesen Namen kenne ich keine Vorführung. Wähle eine passende aus:':'There is no demo for this name. Choose a matching one:',
+'Keine Vorführung':'No demo',
+'Gleich geht es los':'Get ready',
+'Satz {0} von {1} geschafft':'Set {0} of {1} done',
+'Zeit ist um':'Time is up',
+'Satz {0} von {1}':'Set {0} of {1}',
+'Zum Beispiel für die Pause':'For example, for your rest',
+'Weiter':'Resume',
+'Nächster Satz':'Next set',
+'Nochmal':'Again',
+'Wellen':'Waves',
+'Berge':'Mountains',
+'Meer':'Sea',
+'Dünen':'Dunes',
+'Wald':'Forest',
+'Blasen':'Bubbles',
+'Streifen':'Stripes',
+'Bögen':'Arches',
+'Schlicht':'Plain',
+'Brust, Trizeps, Schultern':'Chest, triceps, shoulders',
+'Brust, Trizeps':'Chest, triceps',
+'Schultern, Trizeps':'Shoulders, triceps',
+'Seitliche Schulter':'Side shoulders',
+'Trizeps':'Triceps',
+'Bauch, Rumpf':'Abs, core',
+'Beine, Po':'Legs, glutes',
+'Beinrückseite, Po, unterer Rücken':'Hamstrings, glutes, lower back',
+'Waden':'Calves',
+'Bauch':'Abs',
+'Rücken, Brust':'Back, chest',
+'Bizeps, Unterarme':'Biceps, forearms',
+'Bizeps':'Biceps',
+'Runter':'Down',
+'Hochdrücken':'Push up',
+'Langsam senken':'Lower slowly',
+'Seitlich heben':'Raise to the side',
+'Hinter den Kopf senken':'Lower behind head',
+'Halten und atmen':'Hold and breathe',
+'Hüfte zurück':'Hips back',
+'Aufrichten':'Stand up',
+'Schritt vor, runter':'Step forward, down',
+'Zurückdrücken':'Push back',
+'Auf die Zehen':'Up on your toes',
+'Aufrollen':'Curl up',
+'Langsam ablegen':'Lower slowly',
+'Zur Hüfte ziehen':'Pull to hip',
+'Hinter den Kopf':'Behind the head',
+'Zurück über die Brust':'Back over the chest',
+'Hochcurlen':'Curl up',
+'Hände etwas breiter als die Schultern aufsetzen.':'Place your hands slightly wider than your shoulders.',
+'Körper von Kopf bis Fuß gerade halten, Bauch anspannen.':'Keep your body straight from head to toe and brace your abs.',
+'Brust bis kurz über den Boden senken und wieder hochdrücken.':'Lower your chest to just above the floor, then push back up.',
+'Auf den Rücken legen, Füße aufstellen.':'Lie on your back with your feet flat on the floor.',
+'Hantel senken, bis der Oberarm leicht den Boden berührt.':'Lower the dumbbell until your upper arm lightly touches the floor.',
+'Gerade nach oben drücken, das Handgelenk bleibt fest.':'Press straight up and keep your wrist firm.',
+'Hantel auf Schulterhöhe halten, Ellenbogen unter der Hand.':'Hold the dumbbell at shoulder height, elbow under your hand.',
+'Gerade nach oben drücken, ohne ins Hohlkreuz zu gehen.':'Press straight up without arching your back.',
+'Langsam zurück bis auf Schulterhöhe.':'Return slowly to shoulder height.',
+'Aufrecht stehen, Ellenbogen leicht gebeugt.':'Stand tall with your elbow slightly bent.',
+'Arm seitlich bis auf Schulterhöhe heben.':'Raise your arm to the side up to shoulder height.',
+'Ohne Schwung arbeiten und langsam senken.':'Don’t swing, and lower slowly.',
+'Hantel mit beiden Händen über dem Kopf halten.':'Hold the dumbbell overhead with both hands.',
+'Nur die Unterarme bewegen, die Ellenbogen zeigen nach oben.':'Move only your forearms and keep your elbows pointing up.',
+'Hinter den Kopf senken und wieder strecken.':'Lower it behind your head, then straighten your arms again.',
+'Ellenbogen direkt unter die Schultern setzen.':'Place your elbows directly under your shoulders.',
+'Körper gerade halten, Bauch und Po anspannen.':'Keep your body straight and brace your abs and glutes.',
+'Ruhig weiteratmen, die Hüfte nicht durchhängen lassen.':'Keep breathing calmly and don’t let your hips sag.',
+'Hantel senkrecht vor der Brust halten, Füße schulterbreit.':'Hold the dumbbell upright at your chest, feet shoulder-width apart.',
+'Po nach hinten und unten schieben, der Rücken bleibt gerade.':'Push your hips back and down and keep your back straight.',
+'Über die ganze Fußsohle wieder hochdrücken.':'Push back up through your whole foot.',
+'Hantel vor den Oberschenkeln halten, Knie leicht gebeugt.':'Hold the dumbbell in front of your thighs, knees slightly bent.',
+'Hüfte nach hinten schieben, der Rücken bleibt gerade.':'Push your hips back and keep your back straight.',
+'Hantel nah am Bein führen und über die Hüfte aufrichten.':'Keep the dumbbell close to your legs and stand up by driving your hips forward.',
+'Einen großen Schritt nach vorn machen.':'Take a big step forward.',
+'Absenken, bis das hintere Knie fast den Boden berührt.':'Lower until your back knee almost touches the floor.',
+'Mit dem vorderen Bein zurück in den Stand drücken.':'Push back to standing with your front leg.',
+'Aufrecht stehen, wenn nötig an der Wand abstützen.':'Stand tall and use a wall for support if needed.',
+'So hoch wie möglich auf die Zehenspitzen gehen.':'Rise as high as you can on your toes.',
+'Oben kurz halten und langsam senken.':'Hold briefly at the top, then lower slowly.',
+'Auf den Rücken legen, Knie beugen, Hände an die Schläfen.':'Lie on your back, bend your knees, hands at your temples.',
+'Oberkörper mit den Bauchmuskeln aufrollen.':'Curl your upper body up with your abs.',
+'Nicht am Kopf ziehen und langsam ablegen.':'Don’t pull on your head, and lower slowly.',
+'Oberkörper vorbeugen, die freie Hand auf dem Oberschenkel abstützen.':'Lean forward and rest your free hand on your thigh.',
+'Hantel eng am Körper zur Hüfte ziehen.':'Pull the dumbbell close to your body toward your hip.',
+'Rücken gerade halten, nicht verdrehen.':'Keep your back straight and don’t twist.',
+'Auf den Rücken legen, Hantel mit beiden Händen über der Brust halten.':'Lie on your back and hold the dumbbell over your chest with both hands.',
+'Mit fast gestreckten Armen hinter den Kopf senken.':'Lower it behind your head with almost straight arms.',
+'Der untere Rücken bleibt am Boden, dann zurückführen.':'Keep your lower back on the floor, then bring it back.',
+'Der Daumen zeigt nach oben, wie beim Halten eines Hammers.':'Keep your thumb pointing up, like holding a hammer.',
+'Der Ellenbogen bleibt eng am Körper.':'Keep your elbow close to your body.',
+'Hochführen und langsam senken, ohne Schwung.':'Curl up and lower slowly, without swinging.',
+'Die Handfläche zeigt nach vorn.':'Keep your palm facing forward.'};
+Object.assign(EN,NAMES);
+const BACK=Object.fromEntries(Object.entries(NAMES).map(([d,e])=>[e,d]));
+let lang=store.get(KEY+'-lang')==='en'?'en':'de',spoken='';
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const L=(x,...v)=>(lang==='en'&&has(EN,x)?EN[x]:x).replace(/\{(\d)\}/g,(_,i)=>v[i]);
+const nm=n=>{n=n||'';return lang==='en'?(has(NAMES,n)?NAMES[n]:n):(has(BACK,n)?BACK[n]:n)};
+const FIXED=[];
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,x=n.data.trim();if(has(EN,x)&&!n.parentElement.closest('script'))FIXED.push([v=>{n.data=v},x])}
+for(const e of document.querySelectorAll('[aria-label]')){const x=e.getAttribute('aria-label');if(has(EN,x))FIXED.push([v=>e.setAttribute('aria-label',v),x])}}
+function speak(){
+  if(S.lang)lang=S.lang==='en'?'en':'de';
+  if(spoken===lang)return;spoken=lang;
+  document.documentElement.lang=lang;document.title=L('Mein Trainingsplan');
+  for(const[f,x]of FIXED)f(L(x));
+}
 
 // Hintergründe: Farben [Grund, w1, w2, w3, w4] hell und dunkel, dazu die Formen (a = w1→w2, b = w4→w3)
 const WALLS={
@@ -230,7 +447,7 @@ async function localPhotos(){
     if(assets)return;
     assets={async upload(blob){const id='local-'+uid(),d=await blob.arrayBuffer();await run('readwrite',s=>s.put(d,id));show(id,d);try{navigator.storage?.persist?.()?.catch(()=>{})}catch{}return{id}},
       async delete(id){await run('readwrite',s=>s.delete(id));URL.revokeObjectURL(urls[id]);delete urls[id]}};
-    draw();if($('wallSheet').open)wallSheet();
+    draw();if($('setSheet').open)wallSheet();
   }catch{}
 }
 let assets=null,shown='',sure=false;
@@ -244,10 +461,11 @@ function wall(){
   document.body.classList.add('photo');$('wall').replaceChildren(im);
 }
 function wallSheet(){
+  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
   const id=S.bg||'welle',mine=(S.photos||[]).filter(usable);
-  $('walls').innerHTML=Object.keys(WALLS).map(k=>`<button data-bg="${k}" aria-pressed="${k===id}"><span>${art(k)}</span>${WALLS[k][0]}</button>`).join('')+mine.map((p,i)=>`<button data-bg="${esc(p)}" aria-pressed="${p===id}"><span><img alt="" src="${esc(src(p))}"></span>Foto ${i+1}</button>`).join('');
+  $('walls').innerHTML=Object.keys(WALLS).map(k=>`<button data-bg="${k}" aria-pressed="${k===id}"><span>${art(k)}</span>${L(WALLS[k][0])}</button>`).join('')+mine.map((p,i)=>`<button data-bg="${esc(p)}" aria-pressed="${p===id}"><span><img alt="" src="${esc(src(p))}"></span>${L('Foto {0}',i+1)}</button>`).join('');
   $('photoAdd').hidden=!assets;$('photoDel').hidden=!assets||!mine.includes(id);
-  sure=false;$('photoDel').textContent='Foto löschen';
+  sure=false;$('photoDel').textContent=L('Foto löschen');
 }
 // Verkleinern spart Platz und entfernt Standortdaten aus dem Foto
 async function shrink(file){
@@ -259,10 +477,10 @@ async function shrink(file){
   }finally{URL.revokeObjectURL(url)}
 }
 async function addPhoto(file){
-  $('photoAdd').disabled=true;$('photoMsg').textContent='Foto wird hochgeladen …';
-  let blob;try{blob=await shrink(file)}catch{$('photoMsg').textContent='Dieses Bild kann nicht gelesen werden. Bitte nimm ein anderes.'}
+  $('photoAdd').disabled=true;$('photoMsg').textContent=L('Foto wird hochgeladen …');
+  let blob;try{blob=await shrink(file)}catch{$('photoMsg').textContent=L('Dieses Bild kann nicht gelesen werden. Bitte nimm ein anderes.')}
   if(blob)try{const a=await assets.upload(blob);S.photos=[...(S.photos||[]),a.id];S.bg=a.id;save();wallSheet();$('photoMsg').textContent=''}
-  catch{$('photoMsg').textContent='Hochladen hat nicht geklappt. Bitte versuche es noch einmal.'}
+  catch{$('photoMsg').textContent=L('Hochladen hat nicht geklappt. Bitte versuche es noch einmal.')}
   $('photoAdd').disabled=false;
 }
 async function delPhoto(){
@@ -274,7 +492,7 @@ let S=fresh(),cur=wid(),exId=null,ready=false,ref=null,dirty=false,busy=false,be
 const day=()=>S.days.find(d=>d.id===cur)||S.days[0];
 const ex=()=>day()?.ex.find(e=>e.id===exId);
 const sets=()=>S.done?.date===today()?S.done.sets:{};
-const reps=e=>`${e.s} × ${e.a}${e.b>e.a?'–'+e.b:''} ${e.u||'Wdh.'}`;
+const reps=e=>`${e.s} × ${e.a}${e.b>e.a?'–'+e.b:''} ${L(e.u||'Wdh.')}`;
 const CHECK='<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 // Vorführungen: Start- und Endhaltung. h Hüfte, t Neigung des Rumpfs, s gerader Körper ab Fuß,
@@ -282,8 +500,8 @@ const CHECK='<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"
 const LIE={h:[170,197],t:-90,f:[226,206]},UP={h:[160,119],t:0,f:[160,206]};
 const MOVES={
 push:{n:'Liegestütze',q:/liegest|push.?up/i,low:1,toe:3,A:{s:69.7,f:[62,200],a:[203,208]},B:{s:84,f:[62,200],a:[203,208]},two:1,m:'Brust, Trizeps, Schultern',c:['Runter','Hochdrücken'],x:['Hände etwas breiter als die Schultern aufsetzen.','Körper von Kopf bis Fuß gerade halten, Bauch anspannen.','Brust bis kurz über den Boden senken und wieder hochdrücken.']},
-floor:{n:'Bodendrücken',q:/bodendr|bankdr|brustdr|floor/i,low:1,still:0,A:{...LIE,k:[178,181]},B:{...LIE,k:[72,182]},w:'e',k2:[82,88],m:'Brust, Trizeps',c:['Langsam senken','Hochdrücken'],x:['Auf den Rücken legen, Füße aufstellen.','Hantel senken, bis der Oberarm leicht den Boden berührt.','Gerade nach oben drücken, das Handgelenk bleibt fest.']},
-press:{n:'Schulterdrücken',q:/schulterdr|milit|shoulder/i,front:1,A:{k:[72,186]},B:{k:[168,181]},w:'h',m:'Schultern, Trizeps',c:['Hochdrücken','Langsam senken'],x:['Hantel auf Schulterhöhe halten, Ellenbogen unter der Hand.','Gerade nach oben drücken, ohne ins Hohlkreuz zu gehen.','Langsam zurück bis auf Schulterhöhe.']},
+floor:{n:'Bodendrücken',q:/bodendr|bankdr|brustdr|floor|bench|chest.?press/i,low:1,still:0,A:{...LIE,k:[178,181]},B:{...LIE,k:[72,182]},w:'e',k2:[82,88],m:'Brust, Trizeps',c:['Langsam senken','Hochdrücken'],x:['Auf den Rücken legen, Füße aufstellen.','Hantel senken, bis der Oberarm leicht den Boden berührt.','Gerade nach oben drücken, das Handgelenk bleibt fest.']},
+press:{n:'Schulterdrücken',q:/schulterdr|milit|shoulder|overhead.?press/i,front:1,A:{k:[72,186]},B:{k:[168,181]},w:'h',m:'Schultern, Trizeps',c:['Hochdrücken','Langsam senken'],x:['Hantel auf Schulterhöhe halten, Ellenbogen unter der Hand.','Gerade nach oben drücken, ohne ins Hohlkreuz zu gehen.','Langsam zurück bis auf Schulterhöhe.']},
 side:{n:'Seitheben',q:/seithe|lateral/i,front:1,A:{k:[6,9]},B:{k:[88,83]},w:'e',m:'Seitliche Schulter',c:['Seitlich heben','Langsam senken'],x:['Aufrecht stehen, Ellenbogen leicht gebeugt.','Arm seitlich bis auf Schulterhöhe heben.','Ohne Schwung arbeiten und langsam senken.']},
 tri:{n:'Trizepsdrücken über Kopf',q:/trizeps|tricep/i,still:0,A:{...UP,k:[172,322]},B:{...UP,k:[176,180]},w:'l',two:1,m:'Trizeps',c:['Hochdrücken','Hinter den Kopf senken'],x:['Hantel mit beiden Händen über dem Kopf halten.','Nur die Unterarme bewegen, die Ellenbogen zeigen nach oben.','Hinter den Kopf senken und wieder strecken.']},
 plank:{n:'Plank',q:/plan[ck]|unterarmst/i,low:1,toe:3,A:{s:80,f:[62,200],a:[240,207]},B:{s:79,f:[62,200],a:[240,207]},two:1,m:'Bauch, Rumpf',c:['Halten und atmen','Halten und atmen'],x:['Ellenbogen direkt unter die Schultern setzen.','Körper gerade halten, Bauch und Po anspannen.','Ruhig weiteratmen, die Hüfte nicht durchhängen lassen.']},
@@ -332,31 +550,31 @@ function frame(now){
   if(dOn){dPos=(dPos+Math.min(60,now-(D0||now)))%4400;D0=now}
   // 0,3 s Halt, 1,9 s Weg, 0,3 s Halt, 1,9 s zurück
   const p=dPos,z=v=>(1-Math.cos(Math.PI*Math.max(0,Math.min(1,v))))/2,u=p<2200?z((p-300)/1900):1-z((p-2500)/1900);
-  $('fig').innerHTML=figure(dMove,u);const c=dMove.c[p<2200?0:1];if($('cue').textContent!==c)$('cue').textContent=c;
+  $('fig').innerHTML=figure(dMove,u);const c=L(dMove.c[p<2200?0:1]);if($('cue').textContent!==c)$('cue').textContent=c;
   if(dOn)dRaf=requestAnimationFrame(frame);
 }
 function runDemo(on){cancelAnimationFrame(dRaf);dOn=on;D0=0;$('demoPlay').innerHTML=on?HOLD:PLAY;if(dMove)frame(performance.now())}
 function demo(){
-  const e=ex();dMove=move(e)||null;$('demoHead').textContent=e.n||'Neue Übung';$('stage').hidden=!dMove;dPos=0;
-  $('demoText').innerHTML=dMove?`<p>Trainiert: ${dMove.m}</p><ol>${dMove.x.map(t=>`<li>${t}</li>`).join('')}</ol>`:'<p>Für diesen Namen kenne ich keine Vorführung. Wähle eine passende aus:</p>';
+  const e=ex();dMove=move(e)||null;$('demoHead').textContent=nm(e.n)||L('Neue Übung');$('stage').hidden=!dMove;dPos=0;
+  $('demoText').innerHTML=dMove?`<p>${L('Trainiert: {0}',L(dMove.m))}</p><ol>${dMove.x.map(t=>`<li>${L(t)}</li>`).join('')}</ol>`:`<p>${L('Für diesen Namen kenne ich keine Vorführung. Wähle eine passende aus:')}</p>`;
   const auto=Object.values(MOVES).some(m=>m.q.test(e.n||''));$('demoPick').hidden=auto;
-  $('demoPick').innerHTML='<option value="">Keine Vorführung</option>'+Object.entries(MOVES).map(([k,m])=>`<option value="${k}" ${e.demo===k?'selected':''}>${m.n}</option>`).join('');
+  $('demoPick').innerHTML=`<option value="">${L('Keine Vorführung')}</option>`+Object.entries(MOVES).map(([k,m])=>`<option value="${k}" ${e.demo===k?'selected':''}>${nm(m.n)}</option>`).join('');
   runDemo(!!dMove&&!matchMedia('(prefers-reduced-motion:reduce)').matches);
 }
 $('demoSheet').addEventListener('close',()=>{if(!$('demoSheet').open)runDemo(false)});
 $('demoPick').onchange=e=>{const x=ex();if(!x)return;if(e.target.value)x.demo=e.target.value;else delete x.demo;save();demo()};
 
 function draw(){
-  wall();
+  speak();wall();
   const d=day(),done=sets();
-  $('title').textContent=d?d.n||'Ohne Namen':'Kein Tag';
-  $('sub').textContent=d?d.f:'Füge unten mit + einen Wochentag hinzu.';
-  $('editDay').disabled=$('openWalls').disabled=$('openTimer').disabled=!ready;$('addEx').hidden=!d;$('addEx').disabled=!ready;
+  $('title').textContent=d?nm(d.n)||L('Ohne Namen'):L('Kein Tag');
+  $('sub').textContent=d?nm(d.f):L('Füge unten mit + einen Wochentag hinzu.');
+  $('editDay').disabled=$('openSet').disabled=$('openTimer').disabled=!ready;$('addEx').hidden=!d;$('addEx').disabled=!ready;
   let t=0,k=0;for(const e of d?.ex||[]){t+=e.s;k+=Math.min(e.s,done[e.id]||0)}
   $('bar').firstChild.style.width=(t?k/t*100:0)+'%';
-  $('stat').textContent=!ready?note||'Plan wird geladen …':(!t?'Noch keine Übungen':k===t?'Alle Sätze geschafft':`${k} von ${t} Sätzen heute`)+(note?'. '+note:'');
-  $('list').innerHTML=(d?.ex||[]).map(e=>`<section class="card glass"><div class="line"><button class="top" data-ex="${esc(e.id)}" ${ready?'':'disabled'} aria-label="${esc(e.n)} ansehen">${move(e)?`<i class="mini" aria-hidden="true"><svg viewBox="${box(move(e))}">${figure(move(e),move(e).still??1)}</svg></i>`:''}<span><b>${esc(e.n||'Neue Übung')}</b><small>${esc(reps(e))}</small></span>${e.w?`<em>${esc(num(e.w))} kg</em>`:''}</button>${e.u==='Sek.'?`<button class="play" data-time="${esc(e.id)}" aria-label="Timer für ${esc(e.n)} öffnen" ${ready?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.8l12-7.5a1 1 0 0 0 0-1.6l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>`:''}</div><div class="sets">${Array.from({length:e.s},(_,i)=>{const on=i<(done[e.id]||0);return`<button data-set="${i}" data-id="${esc(e.id)}" class="${on?'on':''}" aria-pressed="${on}" aria-label="Satz ${i+1}" ${ready?'':'disabled'}>${on?CHECK:i+1}</button>`}).join('')}</div></section>`).join('');
-  $('tabs').innerHTML=S.days.map(x=>`<button data-day="${esc(x.id)}" class="${x===d?'on':''}" aria-pressed="${x===d}" ${x.id===wid()?'aria-current="date"':''} ${order(x)<9?`aria-label="${WEEK[order(x)][1]}">${WEEK[order(x)][1].slice(0,2)}`:`>${esc(x.n||'Tag')}`}</button>`).join('')+(WEEK.every(w=>S.days.some(x=>x.id==='w'+w[0]))?'':`<button class="add" id="addDay" aria-label="Wochentag hinzufügen" ${ready?'':'disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`);
+  $('stat').textContent=!ready?L(note||'Plan wird geladen …'):(!t?L('Noch keine Übungen'):k===t?L('Alle Sätze geschafft'):L('{0} von {1} Sätzen heute',k,t))+(note?'. '+L(note):'');
+  $('list').innerHTML=(d?.ex||[]).map(e=>`<section class="card glass"><div class="line"><button class="top" data-ex="${esc(e.id)}" ${ready?'':'disabled'} aria-label="${esc(L('{0} ansehen',nm(e.n)))}">${move(e)?`<i class="mini" aria-hidden="true"><svg viewBox="${box(move(e))}">${figure(move(e),move(e).still??1)}</svg></i>`:''}<span><b>${esc(nm(e.n)||L('Neue Übung'))}</b><small>${esc(reps(e))}</small></span>${e.w?`<em>${esc(num(e.w))} kg</em>`:''}</button>${e.u==='Sek.'?`<button class="play" data-time="${esc(e.id)}" aria-label="${esc(L('Timer für {0} öffnen',nm(e.n)))}" ${ready?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.8l12-7.5a1 1 0 0 0 0-1.6l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>`:''}</div><div class="sets">${Array.from({length:e.s},(_,i)=>{const on=i<(done[e.id]||0);return`<button data-set="${i}" data-id="${esc(e.id)}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${L('Satz {0}',i+1)}" ${ready?'':'disabled'}>${on?CHECK:i+1}</button>`}).join('')}</div></section>`).join('');
+  $('tabs').innerHTML=S.days.map(x=>`<button data-day="${esc(x.id)}" class="${x===d?'on':''}" aria-pressed="${x===d}" ${x.id===wid()?'aria-current="date"':''} ${order(x)<9?`aria-label="${L(WEEK[order(x)][1])}">${L(WEEK[order(x)][1]).slice(0,2)}`:`>${esc(nm(x.n)||L('Tag'))}`}</button>`).join('')+(WEEK.every(w=>S.days.some(x=>x.id==='w'+w[0]))?'':`<button class="add" id="addDay" aria-label="${L('Wochentag hinzufügen')}" ${ready?'':'disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`);
 }
 // Hantel: je schwerer, desto mehr Scheiben
 function bell(w){
@@ -367,11 +585,11 @@ function bell(w){
 }
 function sheet(){
   const e=ex();if(!e)return $('exSheet').close();
-  if(document.activeElement!==$('exName'))$('exName').value=e.n;
-  $('vw').textContent=e.w?num(e.w)+' kg':'Ohne Gewicht';$('vw').style.fontSize=e.w?'':'22px';
+  if(document.activeElement!==$('exName'))$('exName').value=nm(e.n);
+  $('vw').textContent=e.w?num(e.w)+' kg':L('Ohne Gewicht');$('vw').style.fontSize=e.w?'':'22px';
   $('vs').textContent=e.s;$('va').textContent=e.a;$('vb').textContent=e.b>e.a?e.b:'–';
-  $('la').textContent=e.u==='Sek.'?'Sekunden':'Wiederholungen';
-  $('unit').innerHTML=UNITS.map(([u,l])=>`<button data-u="${u}" aria-pressed="${u===e.u}">${l}</button>`).join('');
+  $('la').textContent=L(e.u==='Sek.'?'Sekunden':'Wiederholungen');
+  $('unit').innerHTML=UNITS.map(([u,l])=>`<button data-u="${u}" aria-pressed="${u===e.u}">${L(l)}</button>`).join('');
   const x=day().ex,i=x.indexOf(e);$('exUp').disabled=!i;$('exDown').disabled=i===x.length-1;
   bell(e.w);
 }
@@ -387,7 +605,7 @@ async function pump(){
   busy=false;draw();
 }
 function save(){dirty=true;draw();pump()}
-function toast(t){$('toast').firstChild.textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},7000)}
+function toast(t){$('toast').firstChild.textContent=L(t);$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},7000)}
 function risky(t,f){before={days:copy(S.days),cur};f();save();toast(t)}
 
 document.addEventListener('click',ev=>{
@@ -399,6 +617,7 @@ document.addEventListener('click',ev=>{
   if(D.face){S.face=D.face;save();timer();return}
   if(D.tone){S.tone=D.tone;save();sound();chime();timer();return}
   if(D.adj){T.total=Math.max(5,Math.min(3600,T.total+ +D.adj));stopTimer();timer();return}
+  if(D.lang){S.lang=D.lang;store.set(KEY+'-lang',D.lang);save();wallSheet();return}
   if(D.bg){S.bg=D.bg;save();wallSheet();return}
   if(D.ex){exId=D.ex;demo();$('demoSheet').showModal();return}
   if(D.set){const i=+D.set,m={...sets()},n=m[D.id]||0;m[D.id]=i<n?i:i+1;S.done={date:today(),sets:m};save();document.querySelector(`[data-id="${CSS.escape(D.id)}"][data-set="${i}"]`)?.focus({preventScroll:true});return}
@@ -419,9 +638,9 @@ document.addEventListener('click',ev=>{
     case'openTimer':openTimer(null);break;
     case'tGo':go();break;
     case'tReset':stopTimer();timer();break;
-    case'openWalls':$('photoMsg').textContent='';wallSheet();$('wallSheet').showModal();break;
+    case'openSet':$('photoMsg').textContent='';wallSheet();$('setSheet').showModal();break;
     case'photoAdd':$('photoFile').click();break;
-    case'photoDel':if(sure)delPhoto();else{sure=true;b.textContent='Wirklich löschen?'}break;
+    case'photoDel':if(sure)delPhoto();else{sure=true;b.textContent=L('Wirklich löschen?')}break;
     case'editDay':if(day())openDay();break;
     case'clear':{const m={...sets()};day().ex.forEach(e=>delete m[e.id]);S.done={date:today(),sets:m};$('daySheet').close();save();break}
     case'dayDel':$('daySheet').close();risky('Tag gelöscht',()=>{const d=day();S.days=S.days.filter(x=>x!==d);cur=S.days.find(x=>order(x)>order(d))?.id||S.days[0]?.id});break;
@@ -466,9 +685,9 @@ function paint(){
 }
 function timer(){
   const e=timeEx(),k=e?Math.min(e.s,sets()[e.id]||0):0,m=T.mode,live=m==='run'||m==='lead';
-  $('timeHead').textContent=e?e.n||'Übung':'Timer';
-  $('timeInfo').textContent=m==='lead'?'Gleich geht es los':m==='done'?(e?k>=e.s?'Alle Sätze geschafft':`Satz ${k} von ${e.s} geschafft`:'Zeit ist um'):e?k>=e.s?'Alle Sätze geschafft':`Satz ${k+1} von ${e.s}`:'Zum Beispiel für die Pause';
-  $('tGo').textContent=live?'Pause':m==='pause'?'Weiter':m==='done'?(e&&k<e.s?'Nächster Satz':'Nochmal'):'Start';
+  $('timeHead').textContent=e?nm(e.n)||L('Übung'):'Timer';
+  $('timeInfo').textContent=m==='lead'?L('Gleich geht es los'):m==='done'?(e?k>=e.s?L('Alle Sätze geschafft'):L('Satz {0} von {1} geschafft',k,e.s):L('Zeit ist um')):e?k>=e.s?L('Alle Sätze geschafft'):L('Satz {0} von {1}',k+1,e.s):L('Zum Beispiel für die Pause');
+  $('tGo').textContent=L(live?'Pause':m==='pause'?'Weiter':m==='done'?(e&&k<e.s?'Nächster Satz':'Nochmal'):'Start');
   for(const b of document.querySelectorAll('[data-adj]'))b.disabled=m!=='idle'&&m!=='done';
   $('tReset').disabled=m==='idle';$('timeSheet').classList.toggle('run',m==='run');
   for(const b of document.querySelectorAll('[data-face]'))b.setAttribute('aria-pressed',b.dataset.face===(S.face||'digital'));
@@ -499,7 +718,7 @@ function go(){
 function openTimer(id){T.id=id;T.total=timeEx()?.a||60;stopTimer();timer();$('timeSheet').showModal()}
 $('timeSheet').addEventListener('close',stopTimer);
 
-function openDay(){$('dayName').value=day().n;$('dayFocus').value=day().f;$('daySheet').showModal()}
+function openDay(){$('dayName').value=nm(day().n);$('dayFocus').value=nm(day().f);$('daySheet').showModal()}
 $('photoFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addPhoto(f)};
 $('exName').oninput=e=>{if(ex()){ex().n=e.target.value;save()}};
 $('dayName').oninput=e=>{day().n=e.target.value;save()};
@@ -524,7 +743,7 @@ async function boot(){
     const[db,user]=c?.use?await Promise.all([c.use('db'),c.use('user')]):[];
     const id=user&&await user.id();
     if(!db||!id){stop();return local(LOCAL)}
-    c.use('assets').then(a=>{if(a)assets=a;if($('wallSheet').open)wallSheet()},()=>{});
+    c.use('assets').then(a=>{if(a)assets=a;if($('setSheet').open)wallSheet()},()=>{});
     const r=db.doc('data/users/'+id+'/plan');
     r.onSnapshot(s=>{
       if(dirty||busy||guest)return;
